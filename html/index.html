@@ -1,47 +1,57 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <title>HERO HUB</title>
-    <link rel="stylesheet" href="../css/index.css" />
-  </head>
-  <body>
-    <!-- bar -->
-    <section id="bar">
-      <div class="titlename">HERO HUB</div>
-      <input type="text" class="search-box" placeholder="Search..." />
-      <button class="search-button">Search</button>
-    </section>
 
-    <!-- body -->
-    <section id="body">
-      <div class="mini-back-container">
-        <div class="container-heros" id="heros-container"></div>
-      </div>
-    </section>
+<head>
+  <meta charset="UTF-8" />
+  <title>HERO HUB</title>
+  <link rel="stylesheet" href="../css/index.css" />
+  <script src="./js/fetch.js"></script>
+</head>
 
-    <!-- footer -->
-    <section id="footer">2025 HeroHub. All rights reserved.</section>
+<body>
+  <!-- bar -->
+  <section id="bar">
+    <div class="titlename">HERO HUB</div>
+    <input type="text" class="search-box" placeholder="Search..." />
+    <button class="search-button">Search</button>
+  </section>
 
-    <script type="module">
-      const heroes = Array.from({ length: 30 }, (_, i) => ({
-        name: `name: ${i}`,
-        img: `https://+${i}`,
-      }));
+  <!-- body -->
+  <section id="body">
+    <div class="mini-back-container">
+      <div class="container-heros" id="heros-container"></div>
+    </div>
+  </section>
+
+  <script type="module">
+    (async () => {
+      // fetch uniquement si le tableau est vide
+      let heroes = await fetchHeroes();
 
       const container = document.getElementById("heros-container");
+
+      if (heroes.length === 0) {
+        container.innerHTML = `<p style="color:white; text-align:center;">No heroes found.</p>`;
+        return;
+      }
 
       heroes.forEach((h) => {
         const card = document.createElement("div");
         card.className = "some-heros";
         card.innerHTML = `
-            <div class="pic-name">
-                <img src="${h.img}" class="picture">
-                <div class="name">${h.name}</div>
-            </div>
-        `;
+        <a href="./hero.html?id=${h.id}" style="text-decoration:none;">
+          <div class="pic-name">
+            <img src="${h.images.lg}" class="picture">
+            <div class="name">${h.name}</div>
+          </div>
+        </a>
+      `;
         container.append(card);
       });
-    </script>
-  </body>
+    })();
+  </script>
+
+  <section id="footer">2025 HeroHub. All rights reserved.</section>
+</body>
+
 </html>
