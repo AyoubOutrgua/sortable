@@ -94,6 +94,9 @@ h1 {
 }
 
 #table-heros td {
+    display: flex;
+justify-content: center;
+align-items: center;
   color: white;
   flex: 1;
   text-align: center;
@@ -105,11 +108,11 @@ h1 {
 .image {
   border-radius: 16px;
   width: 150px;
-  height: 150px;
-  background-size: cover;
-  background-position: center;
+  height: auto;
   border: 2px solid #2a2a2d;
+  object-fit: cover;
 }
+
 
 .firstline {
   background: #1b1b1e;

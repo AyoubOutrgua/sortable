@@ -36,17 +36,19 @@ function lineHeroContent(hero) {
   cols.forEach((c, i) => {
     let col = document.createElement("td");
     if (i === 0) {
-      col.className = "image";
-      col.style.backgroundImage = `url(${c})`;
+      let img = document.createElement("img");
+      img.src = c;
+      img.className = "image";
+      col.appendChild(img);
     } else {
       col.textContent = c;
     }
     line.append(col);
   });
+
   return line;
 }
 
-//
 function firstLine() {
   let firstLine = document.createElement("tr");
   firstLine.className = "firstline";
