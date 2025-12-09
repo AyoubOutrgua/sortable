@@ -14,25 +14,30 @@ export let fetchdata = async () => {
   })
   index += 20
 
+  let page = 1
   let currentPage = document.getElementById('curentPage')
-  currentPage.textContent = "1"
+  currentPage.textContent = page
   showtotalpages(20, heroes.length)
 
   /// pagination 
-  let page = 1
-  let selectVal = Number(listener.value)
-  document.getElementById("next").addEventListener('click', (e) => {
-    table.innerHTML = ''
-    table.append(firstLine())
-    heroes.slice(index, index + selectVal).forEach(hero => {
-      table.append(lineHeroContent(hero));
-    })
-    page += 1
-    currentPage.textContent = page
-    index += selectVal    
+  // let selectVal = Number(listener.value)
+  document.getElementById("next").addEventListener('click', () => {
+    let selectVal = Number(document.getElementById('select').value)
+    if (index + selectVal <= heroes.length) {
+      table.innerHTML = ''
+      table.append(firstLine())
+      heroes.slice(index, index + selectVal).forEach(hero => {
+        table.append(lineHeroContent(hero));
+      })
+      page += 1
+      currentPage.textContent = page
+      index += selectVal
+    }
   })
 
-  document.getElementById("prev").addEventListener('click', (e) => {
+  document.getElementById("prev").addEventListener('click', () => {
+    let selectVal = Number(document.getElementById('select').value)
+    if (index > selectVal) {
     index -= selectVal
     table.innerHTML = ''
     table.append(firstLine())
@@ -41,6 +46,7 @@ export let fetchdata = async () => {
     })
     page -= 1
     currentPage.textContent = page
+    }
   })
 
 
@@ -49,7 +55,8 @@ export let fetchdata = async () => {
 
   /// select 
   listener.addEventListener('change', () => {
-
+    page = 1
+    currentPage.textContent = page
     switch (listener.value) {
       case '20':
         table.innerHTML = ''
