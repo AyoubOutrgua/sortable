@@ -1,9 +1,7 @@
-// Fonction de tri
 export function sortTableByColumn(table, columnIndex, direction) {
   let tbody = table.querySelector("tbody");
   if (!tbody) {
     tbody = document.createElement("tbody");
-    // Déplacer toutes les lignes existantes sauf le header dans tbody
     const rows = Array.from(table.querySelectorAll("tr")).slice(1);
     rows.forEach(r => tbody.appendChild(r));
     table.appendChild(tbody);
@@ -29,11 +27,9 @@ export function sortTableByColumn(table, columnIndex, direction) {
 
   rows.sort(compare);
 
-  // Réattacher toutes les lignes triées
   rows.forEach(row => tbody.appendChild(row));
 }
 
-// Convertit texte/valeur numérique
 function parseValue(value) {
   if (!value) return null;
   const num = parseFloat(value.replace(/[^\d.-]/g, ""));

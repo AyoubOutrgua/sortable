@@ -16,13 +16,11 @@ export async function fetchdata() {
   let page = 1;
   let index = 0;
 
-  // Détermine la taille de page
   function pageSize() {
     const val = document.getElementById("select").value;
     return val === "all" ? heroes.length : Number(val);
   }
 
-  // Affiche les héros pour la page courante
   function renderPage() {
     const size = pageSize();
     const slice = heroes.slice(index, index + size);
@@ -33,7 +31,6 @@ export async function fetchdata() {
 
   renderPage();
 
-  // Bouton "next"
   document.getElementById("next").addEventListener("click", () => {
     const size = pageSize();
     if (index + size < heroes.length) {
@@ -43,7 +40,6 @@ export async function fetchdata() {
     }
   });
 
-  // Bouton "prev"
   document.getElementById("prev").addEventListener("click", () => {
     const size = pageSize();
     if (index - size >= 0) {
@@ -53,14 +49,12 @@ export async function fetchdata() {
     }
   });
 
-  // Changement du select
   document.getElementById("select").addEventListener("change", () => {
     index = 0;
     page = 1;
     renderPage();
   });
 
-  // Recherche
   document.getElementById("search-box").addEventListener("input", () => {
     const text = document.getElementById("search-box").value;
     const filtered = filterHeroes(heroes, text);
