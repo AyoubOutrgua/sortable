@@ -24,19 +24,19 @@ export function sortTableByColumn(table, columnIndex, direction) {
     console.log(cellA);
     
 
-    if (valA === 0 ) return 1
-    if (valB === 0 ) return -1
+    if (valA === 0 || cellA==="-" || cellA==="") return 1
+    if (valB === 0 || cellB==="-" || cellB==="") return -1
    
     if (isNumA ) {
-       cellA = cellA.split(" ")
-      if (cellA[1] === "meters"){
+       let newcellA = cellA.split(" ")
+      if (newcellA[newcellA.length-1] === "meters"){
         valA *= 100
       }
        
     }
     if (isNumB ) {
-      cellB = cellB.split(" ")
-      if (cellB[1] === "meters"){
+      let newcellB = cellB.split(" ")
+      if (newcellB[newcellB.length-1] === "meters"){
         valB *= 100
       }
     }
