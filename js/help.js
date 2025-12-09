@@ -83,7 +83,7 @@ export function firstLine() {
 export function showtotalpages(sel, all) {
     let total = all / sel
     let totalPages = document.getElementById('allPages')
-    totalPages.textContent = Math.floor(total)
+    totalPages.textContent = Math.ceil(total)
 }
 
 
