@@ -2,8 +2,8 @@ import { sortTableByColumn } from "./sort.js"
 
 export function createHeader() {
   const fields = [
-    "image", "name", "full-name", "power-state", "intelligence", "strength",
-    "speed", "durability", "combat", "race", "gender", "height", "weight",
+    "image", "name", "full-name", "intelligence", "strength",
+    "speed", "durability", "power", "combat", "race", "gender", "height", "weight",
     "place-of-birth", "alignment"
   ];
 
@@ -48,18 +48,18 @@ export function createHeroRow(hero) {
     hero.images.xs || "-",
     hero.name || "-",
     hero.biography.fullName || "-",
-    hero.powerstats.power || "-",
     hero.powerstats.intelligence || "-",
     hero.powerstats.strength || "-",
     hero.powerstats.speed || "-",
     hero.powerstats.durability || "-",
+    hero.powerstats.power || "-",
     hero.powerstats.combat || "-",
     hero.appearance.race || "-",
     hero.appearance.gender || "-",
     height + "ft",
     weight + "lb",
-    hero.biography.placeOfBirth|| "-",
-    hero.biography.alignment|| "-",
+    hero.biography.placeOfBirth || "-",
+    hero.biography.alignment || "-",
   ];
 
   cols.forEach((value, index) => {
