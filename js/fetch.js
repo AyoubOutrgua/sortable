@@ -22,8 +22,6 @@ export let fetchdata = async () => {
   let page = 1
   let selectVal = Number(listener.value)
   document.getElementById("next").addEventListener('click', (e) => {
-      e.preventDefault()
-
     table.innerHTML = ''
     table.append(firstLine())
     heroes.slice(index, index + selectVal).forEach(hero => {
@@ -31,23 +29,18 @@ export let fetchdata = async () => {
     })
     page += 1
     currentPage.textContent = page
-    index += selectVal
-    console.log(index);
-    
+    index += selectVal    
   })
 
-    document.getElementById("prev").addEventListener('click', (e) => {
-      e.preventDefault()
+  document.getElementById("prev").addEventListener('click', (e) => {
+    index -= selectVal
     table.innerHTML = ''
     table.append(firstLine())
-
     heroes.slice(index - selectVal, index).forEach(hero => {
       table.append(lineHeroContent(hero));
     })
     page -= 1
     currentPage.textContent = page
-    index -= selectVal
-    // console.log(index);
   })
 
 

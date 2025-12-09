@@ -26,14 +26,16 @@ export function lineHeroContent(hero) {
     cols.forEach((c, i) => {
         let col = document.createElement("td");
         if (i === 0) {
-            col.className = "image";
-            col.style.backgroundImage = `url(${c})`;
-            col.style.margin = `100px`;
+            let img = document.createElement("img");
+            img.src = c;
+            img.className = "image";
+            col.appendChild(img);
         } else {
             col.textContent = c;
         }
         line.append(col);
     });
+
     return line;
 }
 
@@ -82,7 +84,6 @@ export function showtotalpages(sel, all) {
     let total = all / sel
     let totalPages = document.getElementById('allPages')
     totalPages.textContent = Math.floor(total)
-
 }
 
 

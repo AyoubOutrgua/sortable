@@ -1,140 +1,229 @@
+/* ===================== Base ===================== */
 * {
   margin: 0;
-  padding: 0;
   box-sizing: border-box;
+  background: #121212; /* noir adouci */
+  color: #f0f0f0; /* texte doux */
+  font-family: 'Sora', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-smooth: always;
 }
 
-/* search bar*/
-#bar {
-  background: #222;
-  color: white;
-  height: 80px;
+/* ===================== Header ===================== */
+header {
   display: flex;
+  justify-content: center;
   align-items: center;
-  padding: 0 20px;
-  position: fixed;
-  width: 100%;
+  padding: 1.5rem 2rem;
+  height: 8rem;
+  background: #1c1c1f;
+  border-bottom: 1px solid #2f2f32;
+  position: sticky;
   top: 0;
-  z-index: 100;
+  z-index: 10;
 }
 
-.titlename {
-  font-size: 50px;
-  font-weight: bold;
-  margin-right: 2rem;
+h1 {
+  color: #ffffff;
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* ===================== Search bar ===================== */
+.search-bar {
+  margin: 4rem 0 2rem 0;
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
 }
 
 .search-box {
-  width: 50rem;
-  height: 50px;
-  padding: 0 10px;
-  border-radius: 4px 0 0 4px;
-  border: none;
-  font-size: 14px;
+  width: 22rem;
+  height: 52px;
+  padding: 0 15px;
+  border-radius: 12px;
+  border: 1px solid #4a4a4f;
+  background: #262629;
+  color: #f0f0f0;
+  font-size: 1rem;
+  transition: width 0.35s ease, background 0.3s ease;
+}
+
+.search-box:focus {
+  width: 42rem;
+  background: #2e2e32;
   outline: none;
 }
 
 .search-button {
-  height: 50px;
-  padding: 0 10px;
-  background-color: #febd69;
+  height: 52px;
+  padding: 0 18px;
+  border-radius: 12px;
   border: none;
-  border-radius: 0 4px 4px 0;
+  background: #ffb85c;
+  font-weight: bold;
   cursor: pointer;
+  color: #1a1a1a;
+  transition: background 0.25s ease;
 }
 
 .search-button:hover {
-  background-color: #e6a573;
+  background: #e6a573;
 }
 
-/* body */
+/* ===================== Body & Table ===================== */
 #body {
-  margin-top: 78px;
+  margin-top: 40px;
   min-height: 600px;
   width: 100%;
   display: flex;
   justify-content: center;
+  background: transparent;
 }
 
 #table-heros {
-  width: 98%;
-  background: #fff;
+  border-radius: 20px;
+  width: 90%;
+  background: #1e1e21;
   overflow: hidden;
+  border: 1px solid #3a3a3d;
 }
 
 #table-heros tr {
-  display: block;
-  padding: 15px;
-  border-bottom: 2px solid #e2e2e2;
+  display: flex;
+  padding: 18px;
+  border-bottom: 1px solid #333336;
+  background: #1e1e21;
 }
-
-#table-heros tr:hover {
-  background: rgb(193, 197, 255);
-  transform: scale(1.001);
-  box-shadow: 0 6px 20px black;
-  cursor: pointer;
-}
-
 
 #table-heros td {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #f0f0f0;
+  flex: 1;
   text-align: center;
-  width: 300px;
-  font-size: 1.2rem;
-  font-weight: bolder;
+  font-size: 1.1rem;
+  font-weight: 500;
+  background: transparent;
 }
 
 .image {
-  border-radius: 20px;
+  border-radius: 16px;
   width: 150px;
-  height: 150px;
-  background-size: cover;
-  background-position: center;
+  height: auto;
+  border: 2px solid #3a3a3d;
+  object-fit: cover;
 }
 
 .firstline {
-  background: rgba(0, 9, 129, 0.61);
-  color: white;
+  background: #2a2a2d;
+  font-weight: 600;
+  color: #dcdcdc;
 }
 
 .firstline td {
-  color: #ffffff;
-  font-weight: bold;
-  text-align: center;
-  padding: 12px 8px;
+  background: transparent;
+  padding: 10px;
 }
 
-/* footer */
+/* ===================== Pagination ===================== */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin: 3rem 0;
+}
+
+.pagination button, .page-btn, #select {
+  padding: 0.6rem 1rem;
+  border-radius: 12px;
+  border: 1px solid #4a4a4f;
+  background: #262629;
+  color: #f0f0f0;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.pagination button:hover, .page-btn:hover, #select:hover {
+  background: #ffb85c;
+  color: #1a1a1a;
+  border-color: #ffb85c;
+}
+
+.active-page {
+  background: #ffb85c;
+  color: #1a1a1a;
+  border: 1px solid #ffb85c;
+}
+
+.page-info {
+  background: #2e2e32;
+  padding: 0.4rem 0.8rem;
+  border-radius: 12px;
+  color: #fff;
+  font-weight: bold;
+}
+
+#prev, #next {
+  min-width: 80px;
+}
+
+#curentPage, #allPages {
+  color: #f0f0f0;
+}
+
+/* ===================== Select amélioré ===================== */
+#select {
+  height: 52px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid #4a4a4f;
+  background: #262629;
+  color: #f0f0f0;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.25s ease, border 0.25s ease;
+}
+
+#select option {
+  background: #262629;
+  color: #f0f0f0;
+}
+
+/* ===================== Footer ===================== */
 #footer {
-  background: #333;
-  color: white;
+  background: #1c1c1f;
+  color: #f0f0f0;
   height: 100px;
   display: flex;
   justify-content: center;
   align-items: center;
   font-size: 14px;
+  border-top: 1px solid #2f2f32;
 }
 
+/* ===================== Responsive ===================== */
+@media (max-width: 600px) {
+  .search-box {
+    width: 16rem;
+  }
 
-.select {
-  display: flex;
-}
+  #select {
+    width: 6rem;
+  }
 
-.pagination{
-  width: 20rem;
-  height: 3rem;
-  background: rgb(255, 161, 161);
-  position: fixed;
-  z-index: 10000;
-  top: 50rem;
-  left: 50rem;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 2rem;
-}
+  .pagination button {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.9rem;
+  }
 
-#allPages{
-  background: #e6a573;
-  height: 1rem;
-  width: 1rem;
+  .pagination .page-info {
+    padding: 0.3rem 0.6rem;
+    font-size: 0.9rem;
+  }
 }
