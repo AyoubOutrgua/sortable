@@ -32,12 +32,23 @@ export function sortTableByColumn(table, columnIndex, direction) {
       if (newcellA[newcellA.length-1] === "meters"){
         valA *= 100
       }
-       
+       if (newcellA[newcellA.length-1] === "tons"){
+        valA *= 1000
+      }
+      if (newcellA[newcellA.length-1] === "lb"){
+        valA *= 0.45359237
+      }
     }
     if (isNumB ) {
       let newcellB = cellB.split(" ")
       if (newcellB[newcellB.length-1] === "meters"){
         valB *= 100
+      }
+      if (newcellB[newcellB.length-1] === "tons"){
+        valB *= 1000
+      }
+      if (newcellB[newcellB.length-1] === "lb"){
+        valB *= 0.45359237
       }
     }
 

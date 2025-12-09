@@ -35,9 +35,8 @@ export function createHeader() {
 export function createHeroRow(hero) {
   const tr = document.createElement("tr");
 
-  let weight = hero.appearance.weight[0].includes("-")
-    ? (Math.round(parseInt(hero.appearance.weight[1]) * 2.205))
-    : parseInt(hero.appearance.weight[0]);
+  let weight = hero.appearance.weight[1]
+    
 
   let height = hero.appearance.height[1]
     
