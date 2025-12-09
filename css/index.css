@@ -113,3 +113,28 @@
   align-items: center;
   font-size: 14px;
 }
+
+
+.select {
+  display: flex;
+}
+
+.pagination{
+  width: 20rem;
+  height: 3rem;
+  background: rgb(255, 161, 161);
+  position: fixed;
+  z-index: 10000;
+  top: 50rem;
+  left: 50rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+}
+
+#allPages{
+  background: #e6a573;
+  height: 1rem;
+  width: 1rem;
+}

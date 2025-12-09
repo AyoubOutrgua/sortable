@@ -13,13 +13,26 @@
     <div class="titlename">HERO HUB</div>
     <input type="text" class="search-box" placeholder="Search..." />
     <button class="search-button">Search</button>
+
+  <select  id="select">
+    <option class="options" value="20">20</option>
+    <option class="options" value="50">50</option>
+    <option class="options" value="100">100</option>
+    <option class="options" value="all">all</option>
+</select>
+
+  <div class="pagination">
+    <button id="prev"> previous</button>
+    <div> <span id="curentPage"></span>/<span id="allPages"></span></div>
+    <button id="next"> next</button>
+  </div>
   </section>
 
   <!-- body -->
   <section id="body">
-    <table id="table-heros" ></table>
+    <table id="table-heros"></table>
   </section>
-  
+
   <!-- footer -->
   <section id="footer">2025 HeroHub. All rights reserved.</section>
 

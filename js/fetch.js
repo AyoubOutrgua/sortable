@@ -1,88 +1,101 @@
+import { lineHeroContent, fetchHeroes, firstLine, showtotalpages } from './help.js'
+
+
+const heroes = await fetchHeroes();
 // main function , it fetch, create table and reder the full data
 export let fetchdata = async () => {
-  const heroes = await fetchHeroes();
   const table = document.getElementById("table-heros");
   table.append(firstLine());
 
-  heroes.forEach((hero) => {
+  let listener = document.getElementById('select')
+  let index = 0
+  heroes.slice(index, index + 20).forEach(hero => {
     table.append(lineHeroContent(hero));
-  });
+  })
+  index += 20
+
+  let currentPage = document.getElementById('curentPage')
+  currentPage.textContent = "1"
+  showtotalpages(20, heroes.length)
+
+  /// pagination 
+  let page = 1
+  let selectVal = Number(listener.value)
+  document.getElementById("next").addEventListener('click', (e) => {
+      e.preventDefault()
+
+    table.innerHTML = ''
+    table.append(firstLine())
+    heroes.slice(index, index + selectVal).forEach(hero => {
+      table.append(lineHeroContent(hero));
+    })
+    page += 1
+    currentPage.textContent = page
+    index += selectVal
+    console.log(index);
+    
+  })
+
+    document.getElementById("prev").addEventListener('click', (e) => {
+      e.preventDefault()
+    table.innerHTML = ''
+    table.append(firstLine())
+
+    heroes.slice(index - selectVal, index).forEach(hero => {
+      table.append(lineHeroContent(hero));
+    })
+    page -= 1
+    currentPage.textContent = page
+    index -= selectVal
+    // console.log(index);
+  })
+
+
+
+
+
+  /// select 
+  listener.addEventListener('change', () => {
+
+    switch (listener.value) {
+      case '20':
+        table.innerHTML = ''
+        table.append(firstLine())
+        heroes.slice(0, 20).forEach(hero => {
+          table.append(lineHeroContent(hero));
+        })
+        showtotalpages(20, heroes.length)
+        index = 20
+        break
+      case '50':
+        table.innerHTML = ''
+        table.append(firstLine())
+        heroes.slice(0, 50).forEach(hero => {
+          table.append(lineHeroContent(hero));
+        })
+        showtotalpages(50, heroes.length)
+        index = 50
+        break;
+      case '100':
+        table.innerHTML = ''
+        table.append(firstLine())
+        heroes.slice(0, 100).forEach(hero => {
+          table.append(lineHeroContent(hero));
+        })
+        showtotalpages(100, heroes.length)
+        index = 100
+        break;
+      case 'all':
+        table.innerHTML = ''
+        table.append(firstLine())
+        heroes.forEach(hero => {
+          table.append(lineHeroContent(hero));
+        })
+        showtotalpages(heroes.length, heroes.length)
+        index = 0
+        break;
+    }
+  })
+
 };
 
-// fetch data
-async function fetchHeroes() {
-  const res = await fetch(
-    "https://rawcdn.githack.com/akabab/superhero-api/0.2.0/api/all.json"
-  );
-  return res.json();
-}
-
-// create one line
-function lineHeroContent(hero) {
-  let line = document.createElement("tr");
-  let cols = [
-    hero.images.lg, // .xs --> subject
-    hero.name,
-    hero.biography.fullName,
-    hero.powerstats.power,
-    hero.appearance.race,
-    hero.appearance.gender,
-    hero.appearance.height.join(", "),
-    hero.appearance.weight.join(", "),
-    hero.biography.placeOfBirth,
-    hero.biography.alignment,
-  ];
-
-  cols.forEach((c, i) => {
-    let col = document.createElement("td");
-    if (i === 0) {
-      col.className = "image";
-      col.style.backgroundImage = `url(${c})`;
-      col.style.margin = `100px`;
-    } else {
-      col.textContent = c;
-    }
-    line.append(col);
-  });
-  return line;
-}
-
-//
-function firstLine() {
-  let firstLine = document.createElement("tr");
-  firstLine.className = "firstline";
-
-  let image = document.createElement("td");
-  let name = document.createElement("td");
-  let fullName = document.createElement("td");
-  let powerstat = document.createElement("td");
-  let race = document.createElement("td");
-  let gender = document.createElement("td");
-  let height = document.createElement("td");
-  let wheigth = document.createElement("td");
-  let placeOfBirth = document.createElement("td");
-  let alignment = document.createElement("td");
-  image.textContent = `image`;
-  name.textContent = "name";
-  fullName.textContent = "full-name";
-  powerstat.textContent = "power-state";
-  race.textContent = "race";
-  gender.textContent = "gender";
-  height.textContent = "height";
-  wheigth.textContent = "wheigth";
-  placeOfBirth.textContent = "place-of-birth";
-  alignment.textContent = "alignment";
-  firstLine.append(
-    image,
-    name,
-    fullName,
-    powerstat,
-    race,
-    gender,
-    height,
-    wheigth,
-    placeOfBirth,
-    alignment
-  );
-  return firstLine;
-}
