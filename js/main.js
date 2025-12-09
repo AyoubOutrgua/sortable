@@ -49,7 +49,7 @@ export async function fetchdata() {
     }
   });
 
-  document.getElementById("select").addEventListener("change", () => {
+  document.getElementById("select").addEventListener("change", () => {    
     index = 0;
     page = 1;
     renderPage();

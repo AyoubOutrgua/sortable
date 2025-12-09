@@ -22,7 +22,6 @@ export function createHeader() {
         const table = td.closest("table");
         const direction = td.getAttribute("data-sort-direction");
         sortTableByColumn(table, index, direction);
-
         td.setAttribute("data-sort-direction", direction === "asc" ? "desc" : "asc");
       };
     }
@@ -40,9 +39,8 @@ export function createHeroRow(hero) {
     ? (Math.round(parseInt(hero.appearance.weight[1]) * 2.205))
     : parseInt(hero.appearance.weight[0]);
 
-  let height = hero.appearance.height[0].includes("-")
-    ? (parseFloat(hero.appearance.height[1]) / 30.48).toFixed(2)
-    : parseFloat(hero.appearance.height[0].replace("'", "."));
+  let height = hero.appearance.height[1]
+    
 
   const cols = [
     hero.images.xs || "-",
@@ -56,8 +54,8 @@ export function createHeroRow(hero) {
     hero.powerstats.combat || "-",
     hero.appearance.race || "-",
     hero.appearance.gender || "-",
-    height + "ft",
-    weight + "lb",
+    height ,
+    weight ,
     hero.biography.placeOfBirth || "-",
     hero.biography.alignment || "-",
   ];

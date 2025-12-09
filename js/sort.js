@@ -10,16 +10,39 @@ export function sortTableByColumn(table, columnIndex, direction) {
   const rows = Array.from(tbody.querySelectorAll("tr"));
 
   const compare = (a, b) => {
-    const cellA = a.children[columnIndex]?.textContent.trim() || "";
-    const cellB = b.children[columnIndex]?.textContent.trim() || "";
+    let cellA = a.children[columnIndex]?.textContent.trim() || "";
+    let cellB = b.children[columnIndex]?.textContent.trim() || "";
 
-    const valA = parseFloat(cellA);
-    const valB = parseFloat(cellB);
+
+    let valA = parseFloat(cellA);
+    let valB = parseFloat(cellB);
 
     const isNumA = !isNaN(valA);
     const isNumB = !isNaN(valB);
 
+
+    console.log(cellA);
+    
+
+    if (valA === 0 ) return 1
+    if (valB === 0 ) return -1
+   
+    if (isNumA ) {
+       cellA = cellA.split(" ")
+      if (cellA[1] === "meters"){
+        valA *= 100
+      }
+       
+    }
+    if (isNumB ) {
+      cellB = cellB.split(" ")
+      if (cellB[1] === "meters"){
+        valB *= 100
+      }
+    }
+
     if (isNumA && isNumB) {
+
       return direction === "asc" ? valA - valB : valB - valA;
     } else {
       return direction === "asc"
