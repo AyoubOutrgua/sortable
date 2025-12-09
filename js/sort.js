@@ -13,25 +13,21 @@ export function sortTableByColumn(table, columnIndex, direction) {
     const cellA = a.children[columnIndex]?.textContent.trim() || "";
     const cellB = b.children[columnIndex]?.textContent.trim() || "";
 
-    const valA = parseValue(cellA);
-    const valB = parseValue(cellB);
+    const valA = parseFloat(cellA);
+    const valB = parseFloat(cellB);
 
-    if (valA === null && valB === null) return 0;
-    if (valA === null) return 1;
-    if (valB === null) return -1;
+    const isNumA = !isNaN(valA);
+    const isNumB = !isNaN(valB);
 
-    if (valA < valB) return direction === "asc" ? -1 : 1;
-    if (valA > valB) return direction === "asc" ? 1 : -1;
-    return 0;
+    if (isNumA && isNumB) {
+      return direction === "asc" ? valA - valB : valB - valA;
+    } else {
+      return direction === "asc"
+        ? cellA.localeCompare(cellB)
+        : cellB.localeCompare(cellA);
+    }
   };
 
   rows.sort(compare);
-
   rows.forEach(row => tbody.appendChild(row));
-}
-
-function parseValue(value) {
-  if (!value) return null;
-  const num = parseFloat(value.replace(/[^\d.-]/g, ""));
-  return isNaN(num) ? value.toLowerCase() : num;
 }
