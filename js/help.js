@@ -15,6 +15,11 @@ export function lineHeroContent(hero) {
         hero.name,
         hero.biography.fullName,
         hero.powerstats.power,
+        hero.powerstats.intelligence,
+        hero.powerstats.strength,
+        hero.powerstats.speed,
+        hero.powerstats.durability,
+        hero.powerstats.combat,
         hero.appearance.race,
         hero.appearance.gender,
         hero.appearance.height.join(", "),
@@ -39,15 +44,19 @@ export function lineHeroContent(hero) {
     return line;
 }
 
-//
+// display the first line
 export function firstLine() {
     let firstLine = document.createElement("tr");
     firstLine.className = "firstline";
-
     let image = document.createElement("td");
     let name = document.createElement("td");
     let fullName = document.createElement("td");
     let powerstat = document.createElement("td");
+    let intelligence = document.createElement("td");
+    let strength = document.createElement("td");
+    let speed = document.createElement("td");
+    let durability = document.createElement("td");
+    let combat = document.createElement("td");
     let race = document.createElement("td");
     let gender = document.createElement("td");
     let height = document.createElement("td");
@@ -58,6 +67,11 @@ export function firstLine() {
     name.textContent = "name";
     fullName.textContent = "full-name";
     powerstat.textContent = "power-state";
+    intelligence.textContent = "intelligence";
+    strength.textContent = "strength";
+    speed.textContent = "speed";
+    durability.textContent = "durability";
+    combat.textContent = "combat";
     race.textContent = "race";
     gender.textContent = "gender";
     height.textContent = "height";
@@ -69,6 +83,11 @@ export function firstLine() {
         name,
         fullName,
         powerstat,
+        intelligence,
+        strength,
+        speed,
+        durability,
+        combat,
         race,
         gender,
         height,
@@ -78,7 +97,6 @@ export function firstLine() {
     );
     return firstLine;
 }
-
 
 export function showtotalpages(sel, all) {
     let total = all / sel
