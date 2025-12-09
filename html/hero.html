@@ -8,11 +8,29 @@
   <script src="./js/fetch.js"></script>
 </head>
 
+<style>
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background: #151518;
+    border-bottom: 1px solid #2a2a2d;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+</style>
+
 <body>
-  <header id="bar">
-    <div class="titlename">HERO HUB</div>
-    <a href="../html/index.html" class="back-button">← Back</a>
+
+  <header>
+    <h1>Héros</h1>
+    <div style="display:flex; gap:1rem;">
+      <a href="../html/index.html" class="back-button">← Back</a>
+    </div>
   </header>
+
 
   <main id="hero-body">
     <div class="hero-container" id="hero-container">

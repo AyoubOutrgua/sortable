@@ -38,7 +38,6 @@ function lineHeroContent(hero) {
     if (i === 0) {
       col.className = "image";
       col.style.backgroundImage = `url(${c})`;
-      col.style.margin = `100px`;
     } else {
       col.textContent = c;
     }

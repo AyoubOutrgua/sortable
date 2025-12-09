@@ -1,32 +1,40 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
   <title>HERO HUB</title>
-  <link rel="stylesheet" href="../css/index.css" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Sora:wght@600&family=Inter:wght@700&family=Montserrat:wght@600&family=Space+Grotesk:wght@600&display=swap"
+    rel="stylesheet">
+    <link rel="stylesheet" href="../css/index.css">
 </head>
 
 <body>
-  <!-- bar -->
-  <section id="bar">
-    <div class="titlename">HERO HUB</div>
+  <header>
+    <a href="../html/index.html" style="background: transparent; text-decoration: none;">
+      <h1>Hero-Hub</h1>
+    </a>
+  </header>
+
+  <div class="search-bar">
     <input type="text" class="search-box" placeholder="Search..." />
-    <button class="search-button">Search</button>
+  </div>
+
+  <section id="body">
+    <table id="table-heros"></table>
   </section>
 
-  <!-- body -->
-  <section id="body">
-    <table id="table-heros" ></table>
-  </section>
-  
-  <!-- footer -->
+  <div class="pagination">
+    <div class="page-btn active-page">1</div>
+    <div class="page-btn">2</div>
+    <div class="page-btn">3</div>
+  </div>
+
   <section id="footer">2025 HeroHub. All rights reserved.</section>
 
   <script type="module">
-    import { fetchdata } from "../js/fetch.js"
-    fetchdata()
+    import { fetchdata } from "../js/fetch.js";
+    fetchdata();
   </script>
 </body>
-
 </html>
