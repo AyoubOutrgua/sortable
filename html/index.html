@@ -5,7 +5,6 @@
   <meta charset="UTF-8" />
   <title>HERO HUB</title>
   <link rel="stylesheet" href="../css/index.css" />
-  <script src="./js/fetch.js"></script>
 </head>
 
 <body>
@@ -18,40 +17,16 @@
 
   <!-- body -->
   <section id="body">
-    <div class="mini-back-container">
-      <div class="container-heros" id="heros-container"></div>
-    </div>
+    <table id="table-heros" ></table>
   </section>
+  
+  <!-- footer -->
+  <section id="footer">2025 HeroHub. All rights reserved.</section>
 
   <script type="module">
-    (async () => {
-      // fetch uniquement si le tableau est vide
-      let heroes = await fetchHeroes();
-
-      const container = document.getElementById("heros-container");
-
-      if (heroes.length === 0) {
-        container.innerHTML = `<p style="color:white; text-align:center;">No heroes found.</p>`;
-        return;
-      }
-
-      heroes.forEach((h) => {
-        const card = document.createElement("div");
-        card.className = "some-heros";
-        card.innerHTML = `
-        <a href="./hero.html?id=${h.id}" style="text-decoration:none;">
-          <div class="pic-name">
-            <img src="${h.images.lg}" class="picture">
-            <div class="name">${h.name}</div>
-          </div>
-        </a>
-      `;
-        container.append(card);
-      });
-    })();
+    import { fetchdata } from "../js/fetch.js"
+    fetchdata()
   </script>
-
-  <section id="footer">2025 HeroHub. All rights reserved.</section>
 </body>
 
 </html>
