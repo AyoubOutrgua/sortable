@@ -36,7 +36,7 @@ h1 {
   gap: 0.5rem;
 }
 
-.search-box {
+#search-box {
   width: 22rem;
   height: 52px;
   padding: 0 15px;
@@ -48,7 +48,7 @@ h1 {
   transition: width 0.35s ease, background 0.3s ease;
 }
 
-.search-box:focus {
+#search-box:focus {
   width: 42rem;
   background: #f0f0f0;
   outline: none;

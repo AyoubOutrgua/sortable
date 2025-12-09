@@ -32,7 +32,7 @@ export let fetchdata = async () => {
       page += 1
       currentPage.textContent = page
       index += selectVal
-    }else if (index < heroes.length) {
+    } else if (index < heroes.length) {
       table.innerHTML = ''
       table.append(firstLine())
       heroes.slice(index).forEach(hero => {
@@ -47,16 +47,33 @@ export let fetchdata = async () => {
   document.getElementById("prev").addEventListener('click', () => {
     let selectVal = Number(document.getElementById('select').value)
     if (index > selectVal) {
-    index -= selectVal
-    table.innerHTML = ''
-    table.append(firstLine())
-    heroes.slice(index - selectVal, index).forEach(hero => {
-      table.append(lineHeroContent(hero));
-    })
-    page -= 1
-    currentPage.textContent = page
+      index -= selectVal
+      table.innerHTML = ''
+      table.append(firstLine())
+      heroes.slice(index - selectVal, index).forEach(hero => {
+        table.append(lineHeroContent(hero));
+      })
+      page -= 1
+      currentPage.textContent = page
     }
   })
+
+  // search
+  document.getElementById("search-box").addEventListener('input', () => {
+    let textSearch = document.getElementById("search-box").value
+    table.innerHTML = ''
+    table.append(firstLine())
+    let counter = 1
+    heroes.forEach(hero => {
+      if (hero.name.includes(textSearch)) {
+        table.append(lineHeroContent(hero));
+        counter += 1
+      }
+    })
+    let selectVal = Number(document.getElementById('select').value)
+    showtotalpages(selectVal, counter)
+  })
+
 
   /// select 
   listener.addEventListener('change', () => {
