@@ -1,5 +1,13 @@
 import { sortTableByColumn } from "./sort.js"
 
+// this is the header table represent the name of each column and handle sorting on click event
+export function renderRows(table, heroes) {
+  table.innerHTML = "";
+  table.append(createHeader());
+  heroes.forEach(hero => table.append(createHeroRow(hero)));
+}
+
+// helper function used to setup the header table and listen to click event
 export function createHeader() {
   const fields = [
     "image", "name", "full-name", "intelligence", "strength",
@@ -32,6 +40,7 @@ export function createHeader() {
   return tr;
 }
 
+// this is a helper function used to create tr row for a table that will be appeded to the table later
 export function createHeroRow(hero) {
   const tr = document.createElement("tr");
 
@@ -76,8 +85,3 @@ export function createHeroRow(hero) {
   return tr;
 }
 
-export function renderRows(table, heroes) {
-  table.innerHTML = "";
-  table.append(createHeader());
-  heroes.forEach(hero => table.append(createHeroRow(hero)));
-}

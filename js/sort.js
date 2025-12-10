@@ -1,6 +1,8 @@
+// sort table on click 
 export function sortTableByColumn(table, columnIndex, direction) {
   let tbody = table.querySelector("tbody");
   if (!tbody) {
+    // excluding the header table by using tbody for all tr's
     tbody = document.createElement("tbody");
     const rows = Array.from(table.querySelectorAll("tr")).slice(1);
     rows.forEach(r => tbody.appendChild(r));
